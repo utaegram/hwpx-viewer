@@ -454,6 +454,12 @@
       if (pg) {
         page.w = num(pg.getAttribute('width'), page.w) || page.w;
         page.h = num(pg.getAttribute('height'), page.h) || page.h;
+        const ls = String(pg.getAttribute('landscape') || '').toUpperCase();
+        if (ls === 'NARROWLY' || ls === 'LANDSCAPE' || ls === '1' || ls === 'TRUE') {
+          if (page.w < page.h) { const t = page.w; page.w = page.h; page.h = t; }
+        } else if (ls === 'WIDELY' || ls === 'PORTRAIT' || ls === '0' || ls === 'FALSE') {
+          if (page.w > page.h) { const t = page.w; page.w = page.h; page.h = t; }
+        }
         const m = kids(pg, 'margin')[0] || firstIn(pg, 'margin');
         if (m) {
           page.left = clamp(num(m.getAttribute('left'), page.left), 0, page.w * 0.45);
@@ -1970,7 +1976,7 @@
       const line = document.createElement('div');
       line.className = 'hp-line';
       const advance = Math.max(1, (seg.textheight + seg.spacing) * U2PX);
-      line.style.height = round(advance, 2) + 'px';
+      line.style.minHeight = round(advance, 2) + 'px';
       line.style.lineHeight = round(Math.max(seg.textheight, 1) * U2PX, 2) + 'px';
       /* 문단 들여쓰기(intent)는 lineseg 의 horzpos 에 담기지 않는다.
          들여쓰기(+)는 첫 줄만, 내어쓰기(-)는 이어지는 줄만 그만큼 더 들어간다. */

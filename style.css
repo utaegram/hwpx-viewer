@@ -247,7 +247,7 @@ body.has-doc main { overflow: hidden; padding: 12px 16px 0; }
   flex: 1 1 auto;
   min-height: 0;
   width: 100%;
-  max-width: 900px;
+  max-width: 1240px;
   margin: 0 auto;
   overflow: auto;
   /* 아래 여백은 .doc-pages 의 padding-block 이 맡는다. 여기에 padding 을 두면
@@ -387,10 +387,18 @@ table.hp-tbl td.hp-cell {
   font-weight: inherit;
   text-align: inherit;
   word-break: normal;
-  /* 한글은 낱말(라틴 단어)을 끊지 않고 칸 밖으로 조금 넘겨 그린다.
-     125KW 가 125K / W 로 갈라지던 것은 이 칸이 글자를 강제로 끊었기 때문이다. */
-  overflow-wrap: normal;
-  overflow: visible;
+  /* 표 칸 안에서는 글꼴 차이로 줄이 조금 길어져도 옆 칸으로 삐져나가지 않게 칸 안에서 접는다 */
+  overflow-wrap: break-word;
+  overflow: hidden;
+}
+table.hp-tbl td.hp-cell .hp-p-lines .hp-line {
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+table.hp-tbl td.hp-cell .hp-p-lines .hp-line .hp-run {
+  white-space: pre-wrap;
+  word-spacing: 0.05em;
 }
 table.hp-tbl td .hp-p { margin: 0; max-width: 100%; }
 table.hp-tbl td .hp-runs { max-width: 100%; }
